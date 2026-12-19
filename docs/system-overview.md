@@ -566,6 +566,34 @@ Stripe から知らせが届く（user/stripe.php の webhook）
 > Mermaidを使いたい場合は、AIにこの文書から生成させても構いません。
 > ただし、正式情報はこのMarkdown本文側に残してください。
 
+mermaid
+```mermaid
+flowchart TB
+  subgraph users["使う人"]
+    member["会員<br/>予約・カード払い"]
+    admin["管理者<br/>予約・会員の管理"]
+  end
+
+  subgraph server["Webサーバー（PHP）"]
+    memberUI["会員画面<br/>ログイン・予約・決済"]
+    adminUI["管理画面<br/>全予約・会員の管理"]
+  end
+
+  stripe["Stripe<br/>カード決済"]
+
+  subgraph google["Google"]
+    gas["Apps Script<br/>データの受付窓口"]
+    sheet[("スプレッドシート<br/>会員・予約を保存")]
+  end
+
+  member --> memberUI
+  admin --> adminUI
+  memberUI <--> stripe
+  memberUI --> gas
+  adminUI --> gas
+  gas <--> sheet
+```
+
 ---
 
 # 12. 重要ファイル・フォルダ
